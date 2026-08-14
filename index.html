@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbdElrhman AbdElfattah | Flutter Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0c10;
+    --bg-secondary: #11161c;
+    --bg-card: #1a1f2a;
+    --orange-primary: #f97316;
+    --orange-secondary: #ea580c;
+    --orange-tertiary: #f59e0b;
+    --orange-dark: #c2410c;
+    --orange-light: #fb923c;
+    --accent-glow: #f97316;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border: rgba(249,115,22,0.15);
+    --success: #10b981;
+    --gradient-1: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #f59e0b 100%);
+    --gradient-2: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    --shadow-sm: 0 4px 20px rgba(0,0,0,0.3);
+    --shadow-md: 0 10px 40px rgba(0,0,0,0.4);
+    --shadow-lg: 0 20px 60px rgba(249,115,22,0.25);
+    --glow: 0 0 30px rgba(249,115,22,0.3);
+    --glow-lg: 0 0 50px rgba(249,115,22,0.5);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg-primary); color: var(--text-primary); overflow-x: hidden; line-height: 1.6; }
+  body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 40%, rgba(249,115,22,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(245,158,11,0.06) 0%, transparent 50%), radial-gradient(circle at 40% 90%, rgba(234,88,12,0.05) 0%, transparent 50%); z-index: -2; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; background: rgba(10,12,16,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: all 0.3s ease; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -0.5px; text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.3s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gradient-1); transition: width 0.3s; }
+  .nav-links a:hover { color: var(--orange-primary); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { background: var(--gradient-1); color: white; padding: 0.7rem 1.8rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.3s; box-shadow: var(--glow); }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: var(--glow-lg); }
+  .hamburger { display: none; flex-direction: column; gap: 6px; background: none; border: none; cursor: pointer; }
+  .hamburger span { width: 28px; height: 2px; background: var(--orange-primary); border-radius: 2px; transition: 0.3s; }
+  .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(10,12,16,0.98); backdrop-filter: blur(15px); padding: 2rem; flex-direction: column; gap: 1.5rem; border-bottom: 1px solid var(--border); z-index: 999; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text-primary); text-decoration: none; font-size: 1.1rem; transition: 0.3s; }
+  .mobile-menu a:hover { color: var(--orange-primary); }
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 5% 4rem; position: relative; }
+  .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; width: 100%; max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.3); color: var(--orange-primary); padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1.8rem; }
+  .hero-tag::before { content: ''; width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+  h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 5.5vw, 5rem); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; }
+  .gradient-text { background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub { margin-top: 1.5rem; color: var(--text-secondary); font-size: 1.1rem; line-height: 1.7; max-width: 500px; }
+  .hero-btns { display: flex; gap: 1.2rem; margin-top: 2.2rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--gradient-1); color: white; padding: 0.9rem 2.2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; box-shadow: var(--glow); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--glow-lg); }
+  .btn-secondary { background: transparent; border: 1.5px solid var(--border); color: var(--text-primary); padding: 0.9rem 2.2rem; border-radius: 50px; text-decoration: none; transition: all 0.3s; }
+  .btn-secondary:hover { border-color: var(--orange-primary); color: var(--orange-primary); background: rgba(249,115,22,0.05); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 3rem; flex-wrap: wrap; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 5px; letter-spacing: 1px; }
+  .hero-img-frame { position: relative; width: 350px; height: 400px; margin: 0 auto; }
+  .hero-img-frame::before { content: ''; position: absolute; inset: -3px; background: var(--gradient-1); border-radius: 2rem; z-index: -1; animation: borderRotate 4s linear infinite; }
+  @keyframes borderRotate { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+  .hero-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 1.8rem; display: block; }
+  .floating-chips { position: absolute; top: -20px; right: -30px; display: flex; flex-direction: column; gap: 12px; }
+  .chip { background: rgba(26,31,42,0.95); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 50px; padding: 8px 18px; font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); transition: all 0.3s; }
+  .chip.active { color: var(--orange-primary); border-color: rgba(249,115,22,0.5); background: rgba(249,115,22,0.1); }
+  .chip:hover { transform: translateX(-5px); border-color: var(--orange-primary); }
+  section { padding: 6rem 5%; position: relative; z-index: 2; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange-tertiary); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1rem; }
+  .section-desc { color: var(--text-secondary); max-width: 560px; line-height: 1.8; margin-bottom: 2.5rem; }
+  #skills { background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.8rem; margin-top: 2rem; }
+  .skill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1.2rem; padding: 2rem; transition: all 0.3s; }
+  .skill-card:hover { transform: translateY(-5px); border-color: var(--orange-primary); box-shadow: var(--shadow-lg); }
+  .skill-icon { width: 55px; height: 55px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1.2rem; background: rgba(249,115,22,0.1); }
+  .skill-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+  .tag { background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.2); color: var(--orange-primary); padding: 5px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 500; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 2rem; }
+  .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1.5rem; overflow: hidden; transition: all 0.4s; }
+  .project-card:hover { transform: translateY(-8px); border-color: var(--orange-primary); box-shadow: var(--shadow-lg); }
+  .project-img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.5s; }
+  .project-card:hover .project-img { transform: scale(1.05); }
+  .project-body { padding: 1.6rem; }
+  .project-techs { display: flex; gap: 8px; margin: 1rem 0; flex-wrap: wrap; }
+  .p-tech { background: rgba(249,115,22,0.08); padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; color: var(--text-secondary); }
+  .github-link { display: inline-flex; align-items: center; gap: 8px; color: var(--orange-primary); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: 0.3s; }
+  .github-link:hover { gap: 12px; }
+  #experience { background: var(--bg-secondary); }
+  .exp-timeline { margin-top: 2rem; position: relative; }
+  .exp-timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--gradient-1); }
+  .exp-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; padding-left: 50px; }
+  .exp-dot { position: absolute; left: 12px; top: 20px; width: 16px; height: 16px; border-radius: 50%; background: var(--orange-primary); border: 2px solid var(--bg-secondary); box-shadow: 0 0 12px var(--orange-primary); }
+  .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1.2rem; padding: 1.6rem; flex: 1; transition: 0.3s; }
+  .exp-card:hover { border-color: var(--orange-primary); transform: translateX(5px); }
+  .exp-date { font-size: 0.75rem; color: var(--orange-tertiary); font-weight: 600; margin-bottom: 0.5rem; }
+  .exp-card ul { margin-top: 0.8rem; padding-left: 1.2rem; }
+  .exp-card li { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.3rem; }
+  #contact { background: linear-gradient(180deg, transparent 0%, rgba(249,115,22,0.04) 100%); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 1rem; text-decoration: none; color: var(--text-primary); transition: 0.3s; margin-bottom: 1rem; }
+  .contact-link:hover { border-color: var(--orange-primary); transform: translateX(5px); background: rgba(249,115,22,0.05); }
+  .contact-link-icon { width: 45px; height: 45px; background: rgba(249,115,22,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  footer { text-align: center; padding: 2.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem; }
+  @media (max-width: 968px) { .hero-content { grid-template-columns: 1fr; text-align: center; gap: 2rem; } .hero-sub { margin: 1rem auto; } .hero-btns { justify-content: center; } .hero-stats { justify-content: center; } .floating-chips { display: none; } .contact-inner { grid-template-columns: 1fr; } .nav-links, .nav-cta { display: none; } .hamburger { display: flex; } .exp-timeline::before { left: 10px; } .exp-item { padding-left: 35px; } .exp-dot { left: 2px; } }
+  @media (max-width: 600px) { .hero-img-frame { width: 260px; height: 300px; } .projects-grid { grid-template-columns: 1fr; } .skills-grid { grid-template-columns: 1fr; } section { padding: 4rem 4%; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo">ABDELRHMAN</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Hire Me</a>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMenu()">Home</a>
+  <a href="#skills" onclick="closeMenu()">Skills</a>
+  <a href="#projects" onclick="closeMenu()">Projects</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+<section id="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Available for Work</div>
+      <h1>AbdElrhman <span class="gradient-text">AbdElfattah</span></h1>
+      <h1 style="margin-top: 0.5rem;"><span class="gradient-text">Flutter</span> Developer</h1>
+      <p class="hero-sub">Building high-performance cross-platform mobile applications with clean code and modern architecture. 2+ years of experience delivering production-ready solutions.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#projects">View Projects →</a>
+        <a class="btn-secondary" href="https://github.com/abdelrhman20500" target="_blank">GitHub Profile</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">2+</div><div class="stat-label">Years Exp</div></div>
+        <div><div class="stat-num">5+</div><div class="stat-label">Projects</div></div>
+        <div><div class="stat-num">15+</div><div class="stat-label">APIs</div></div>
+        <div><div class="stat-num">92%</div><div class="stat-label">Satisfaction</div></div>
+      </div>
+    </div>
+    <div class="hero-img-frame">
+      <img class="hero-photo" src="https://i.postimg.cc/fb36XVGq/1728846611638-(2).jpg" alt="AbdElrhman AbdElfattah">
+      <div class="floating-chips">
+        <div class="chip active">Flutter</div>
+        <div class="chip">Clean Code</div>
+        <div class="chip">Firebase</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Core Expertise</div>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">📱</div><h3>Mobile Development</h3><div class="skill-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Web</span></div></div>
+      <div class="skill-card"><div class="skill-icon">⚡</div><h3>State Management</h3><div class="skill-tags"><span class="tag">Bloc</span><span class="tag">Cubit</span><span class="tag">Provider</span><span class="tag">Riverpod</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🔥</div><h3>Backend & Cloud</h3><div class="skill-tags"><span class="tag">Firebase</span><span class="tag">REST APIs</span><span class="tag">Dio</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🗄️</div><h3>Databases</h3><div class="skill-tags"><span class="tag">Hive</span><span class="tag">SQLite</span><span class="tag">Firestore</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🛠️</div><h3>DevOps & Tools</h3><div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">CI/CD</span></div></div>
+      <div class="skill-card"><div class="skill-icon">🏗️</div><h3>Architecture</h3><div class="skill-tags"><span class="tag">Clean Arch</span><span class="tag">MVVM</span><span class="tag">SOLID</span></div></div>
+    </div>
+  </div>
+</section>
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Recent Work</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card"><img class="project-img" src="https://images.pexels.com/photos/417344/pexels-photo-417344.jpeg?w=600&h=400&fit=crop" alt="Tourism App"><div class="project-body"><h3>Tourism App</h3><p>Cross-platform tourism app with real-time search, hotel booking, and 15+ REST APIs integration.</p><div class="project-techs"><span class="p-tech">Flutter</span><span class="p-tech">Bloc</span><span class="p-tech">REST API</span></div><a class="github-link" href="https://github.com/abdelrhman20500" target="_blank">View on GitHub →</a></div></div>
+      <div class="project-card"><img class="project-img" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?w=600&h=400&fit=crop" alt="Hungry App"><div class="project-body"><h3>Hungry App</h3><p>Food delivery app with cart management, ratings, and smooth responsive UI.</p><div class="project-techs"><span class="p-tech">Flutter</span><span class="p-tech">Cubit</span><span class="p-tech">Firebase</span></div><a class="github-link" href="https://github.com/abdelrhman20500/Hungry" target="_blank">View on GitHub →</a></div></div>
+      <div class="project-card"><img class="project-img" src="https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?w=600&h=400&fit=crop" alt="E-Commerce App"><div class="project-body"><h3>E-Commerce App</h3><p>Full-featured shopping app with product browsing, cart, favorites, and user profiles.</p><div class="project-techs"><span class="p-tech">Flutter</span><span class="p-tech">Provider</span><span class="p-tech">Firebase</span></div><a class="github-link" href="https://github.com/abdelrhman20500/ecommerce_route" target="_blank">View on GitHub →</a></div></div>
+      <div class="project-card"><img class="project-img" src="https://images.pexels.com/photos/3062541/pexels-photo-3062541.jpeg?w=600&h=400&fit=crop" alt="Movie App"><div class="project-body"><h3>Movie Magic</h3><p>Movie discovery app featuring Now Playing, Top Rated, Popular with TMDB API.</p><div class="project-techs"><span class="p-tech">Flutter</span><span class="p-tech">Cubit</span><span class="p-tech">TMDB API</span></div><a class="github-link" href="https://github.com/abdelrhman20500/movie_magic" target="_blank">View on GitHub →</a></div></div>
+      <div class="project-card"><img class="project-img" src="https://images.pexels.com/photos/258196/pexels-photo-258196.jpeg?w=600&h=400&fit=crop" alt="Islamic App"><div class="project-body"><h3>Islamic App</h3><p>Complete Quran app with surah navigation, multilingual support, and themes.</p><div class="project-techs"><span class="p-tech">Flutter</span><span class="p-tech">Hive</span><span class="p-tech">Provider</span></div><a class="github-link" href="https://github.com/abdelrhman20500/islamic_app" target="_blank">View on GitHub →</a></div></div>
+      <div class="project-card"><img class="project-img" src="https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?w=600&h=400&fit=crop" alt="Bookly App"><div class="project-body"><h3>Bookly App</h3><p>Book discovery app with offline support, clean architecture, and smooth UI.</p><div class="project-techs"><span class="p-tech">Flutter</span><span class="p-tech">Clean Arch</span><span class="p-tech">BLoC</span></div><a class="github-link" href="https://github.com/abdelrhman20500/Bookly_app_clean" target="_blank">View on GitHub →</a></div></div>
+    </div>
+  </div>
+</section>
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Career Path</div>
+    <h2 class="section-title">Experience & Education</h2>
+    <div class="exp-timeline">
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-card"><div class="exp-date">Nov 2023 – Jun 2024</div><h3>Flutter Developer - Tourism App</h3><div>Graduation Project | Beni Suef, Egypt</div><ul><li>Built cross-platform tourism app serving Android & iOS</li><li>Integrated 15+ REST APIs for destinations and hotels</li><li>Optimized performance achieving 30% faster load times</li><li>Received 92% positive feedback from evaluators</li></ul></div></div>
+      <div class="exp-item"><div class="exp-dot"></div><div class="exp-card"><div class="exp-date">2020 – 2024</div><h3>Bachelor of Computer Science</h3><div>Beni Suef University | Faculty of CS & AI</div><ul><li>Specialized in Software Engineering & Mobile Development</li><li>Completed Flutter Development Diploma at Route IT Center</li><li>Graduated with honors in mobile application development</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Get In Touch</div>
+        <div style="background:rgba(249,115,22,0.12);display:inline-block;padding:0.3rem 1rem;border-radius:50px;margin-bottom:1.2rem;font-size:0.8rem;">✅ Open for opportunities</div>
+        <h2 class="section-title">Let's Build<br>Something Great</h2>
+        <p class="section-desc">Available for freelance projects and full-time roles. Let's discuss your next idea!</p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:abdelrhmanabdelfattah748@gmail.com"><div class="contact-link-icon">📧</div> abdelrhmanabdelfattah748@gmail.com</a>
+          <a class="contact-link" href="tel:+201552897010"><div class="contact-link-icon">📞</div> +20 155 289 7010</a>
+          <a class="contact-link" href="https://github.com/abdelrhman20500" target="_blank"><div class="contact-link-icon">🐙</div> github.com/abdelrhman20500</a>
+          <a class="contact-link" href="https://www.linkedin.com/in/abdelrhman-abdelfattah-982a412a1" target="_blank"><div class="contact-link-icon">💼</div> LinkedIn Profile</a>
+        </div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:1.5rem;padding:2rem;">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.3rem;">Quick Message</h3>
+        <p style="color:var(--text-secondary);margin:1rem 0;">Reach out directly via email for fastest response</p>
+        <a href="mailto:abdelrhmanabdelfattah748@gmail.com" class="btn-primary" style="display:inline-block;">Send Email →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>© 2024 <span style="color:var(--orange-primary);">AbdElrhman AbdElfattah</span> | Flutter Developer | Egypt 🇪🇬</p>
+</footer>
+<script>
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } }); }, { threshold: 0.1 });
+document.querySelectorAll('.project-card, .skill-card, .exp-card').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(30px)'; el.style.transition = 'all 0.6s ease'; observer.observe(el); });
+</script>
+</body>
+</html>
